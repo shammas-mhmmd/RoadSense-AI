@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RoadSense · Survey studio</title><link rel=stylesheet href=style.css>
+<header><div><strong><svg width="31" height="31" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#c0fb77"/><path d="M6 25 14 7h5l7 18h-8l-1-6h-2l-1 6M16 10v6" stroke="#12211e" fill="#12211e"/><path stroke="white" d="M16 10v5"/></svg> RoadSense</strong><span>Survey studio</span><small>● &nbsp; LOCAL &nbsp; / &nbsp; ON-DEVICE AI</small></div></header>
+<main>
+<section class=top><div><small id=mode>ROAD INSPECTION</small><h1 id=title>Surface review</h1></div><div class=row><button id=archive>Saved surveys</button><button id=export>Export ↗</button><button class=dark id=newRun>＋ New survey</button></div></section>
+<div id=notice role=status></div><progress hidden id=bar></progress>
+<div id=stats></div>
+<div class=grid>
+<article><div class=strip><b>Inspection frame</b><span id=stamp></span><button id=mark>＋ Mark defect</button></div>
+<div class=viewer><canvas id=scene width=960 height=540></canvas></div>
+<div class=strip><button id=prev aria-label=Previous>←</button><span id=counter></span><button id=next aria-label=Next>→</button><span id=location></span></div>
+<div id=play hidden><video id=movie controls muted playsinline></video><button id=capture>Capture current frame</button></div>
+</article>
+<article><div class=strip><b>Findings</b><select id=filter><option>All</option><option>Pending</option><option>Confirmed</option><option>Dismissed</option><option>Repaired</option></select></div><div id=list></div>
+<div id=review><div class=row><select aria-label=Category id=kind><option>Pothole</option><option>Manhole</option><option>Crack</option><option>Patch</option><option>Other</option></select><select aria-label=Priority id=priority><option>Unrated</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+<input id=note maxlength=160 placeholder="Add a field note" aria-label="Field note">
+<div class=row><button id=deny>Dismiss</button><button id=yes class=lime>Confirm ✓</button><button id=fixed>Repaired</button></div></div></article>
+</div>
+<div class=grid><article><div class=strip><b id=lower>Survey track</b><span id=dist></span></div><div id=map></div></article>
+<article class=pad><small>MAINTENANCE</small><h2>Open repairs</h2><div id=repairs></div><button id=save class=dark>Save snapshot</button> <button id=compare>Compare</button></article></div>
+<footer>RoadSense 2.0 &nbsp; / &nbsp; Local processing · Verify each detection before use. &nbsp; <a href=README.md>Methods & credits</a></footer></main>
+<dialog id=modal><form method=dialog><button class=close>×</button></form><div id=body></div></dialog>
+<script src=vendor/ort.wasm.min.js></script><script src=model.js></script><script src=core.js></script><script src=app.js></script></html>
